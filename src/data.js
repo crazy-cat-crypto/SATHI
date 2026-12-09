@@ -21,6 +21,8 @@ export const routes = [
     highlights: ["Sunrise over Dhaulagiri", "Ghorepani village", "Rhododendron forest"],
     colors: ["#e6a976", "#b8c5a0", "#657b70"],
     scene: "village",
+    image: "/images/poon-hill.jpg",
+    imageAlt: "Hikers look across snow-covered Annapurna peaks at sunrise from Poon Hill",
   },
   {
     id: "langtang",
@@ -44,6 +46,8 @@ export const routes = [
     highlights: ["Kyanjin Gompa", "Tamang heritage", "Langtang Lirung views"],
     colors: ["#b8c8c0", "#718b87", "#334f5c"],
     scene: "peak",
+    image: "/images/langtang.jpg",
+    imageAlt: "Clouds roll over forested hills in Langtang Valley",
   },
   {
     id: "mardi-himal",
@@ -67,6 +71,8 @@ export const routes = [
     highlights: ["High Camp ridge", "Forest to alpine trail", "Machhapuchhre views"],
     colors: ["#d0b694", "#96a68c", "#566e68"],
     scene: "ridge",
+    image: "/images/mardi-himal.jpg",
+    imageAlt: "Golden evening light falls over the alpine ridge of Mardi Himal",
   },
   {
     id: "kathmandu",
@@ -90,6 +96,8 @@ export const routes = [
     highlights: ["Patan courtyards", "Local craft studios", "Newari lunch"],
     colors: ["#ddb078", "#bc7359", "#77584d"],
     scene: "city",
+    image: "/images/kathmandu.jpg",
+    imageAlt: "Traditional pagoda architecture at Kathmandu Durbar Square",
   },
   {
     id: "ghandruk",
@@ -113,6 +121,8 @@ export const routes = [
     highlights: ["Gurung museum", "Village homestay", "Mountain panoramas"],
     colors: ["#d6a784", "#9caa86", "#657969"],
     scene: "village",
+    image: "/images/ghandruk.jpg",
+    imageAlt: "Stone-paved village lane and guesthouses beneath the Annapurna range",
   },
   {
     id: "bardia",
@@ -136,5 +146,7 @@ export const routes = [
     highlights: ["Community nature walk", "Karnali river", "Tharu cooking"],
     colors: ["#e1bd7b", "#9caa78", "#647750"],
     scene: "forest",
+    image: "/images/bardia.jpg",
+    imageAlt: "Open grassland and scattered trees in Bardia National Park",
   },
 ];

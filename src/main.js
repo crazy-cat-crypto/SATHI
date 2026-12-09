@@ -54,6 +54,11 @@ function artwork(route, className = "") {
   </svg>`;
 }
 
+function routeArtwork(route, className = "") {
+  if (!route.image) return artwork(route, className);
+  return `<img class="route-art ${className}" src="${route.image}" alt="${route.imageAlt}" loading="lazy" decoding="async"/>`;
+}
+
 app.innerHTML = `
   <header class="site-header">
     <a class="brand" href="#" aria-label="Saathi home">
@@ -82,25 +87,9 @@ app.innerHTML = `
         </form>
         <div class="hero-note">${icon("shield")} Real prices. Local knowledge. No guesswork.</div>
       </div>
-      <div class="hero-art" aria-label="Original illustration of a Himalayan landscape">
+      <div class="hero-art">
         <div class="art-caption"><span class="caption-line"></span><span>28°12' N, 85°34' E</span><small>Somewhere on the trail</small></div>
-        <svg class="hero-landscape" viewBox="0 0 690 550" role="img" aria-label="Illustrated Himalayan peaks and a winding trail">
-          <defs>
-            <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0c995"/><stop offset="1" stop-color="#d89c76"/></linearGradient>
-            <linearGradient id="hero-hill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8f9e84"/><stop offset="1" stop-color="#405b51"/></linearGradient>
-          </defs>
-          <rect width="690" height="550" rx="8" fill="url(#hero-sky)"/>
-          <circle cx="500" cy="121" r="53" fill="#f7e1b5"/>
-          <path d="m0 342 126-176 67 94 118-192 112 173 79-107 188 208v208H0Z" fill="#e7e1d3"/>
-          <path d="m274 260 37-192 49 75-28-3-22 27-13-7-23 100Zm115 29 32-156 39 57-25-8-21 18-9-5-16 94Z" fill="#fffaf0" opacity=".78"/>
-          <path d="m0 366 113-96 75 55 103-124 105 145 79-69 99 65 116-79v287H0Z" fill="#738777"/>
-          <path d="m0 410 124-51 88 43 110-83 113 76 90-59 92 44 73-25v195H0Z" fill="url(#hero-hill)"/>
-          <path d="M333 550c-7-45 21-70 3-99s-50-47-24-80 27-64 4-104" fill="none" stroke="#ead1a8" stroke-width="8" stroke-linecap="round"/>
-          <path d="M333 550c-7-45 21-70 3-99s-50-47-24-80 27-64 4-104" fill="none" stroke="#f9eddb" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round"/>
-          <g fill="#334e43"><path d="m78 427 17-53 17 53h-11l16 48H72l16-48Z"/><path d="m548 426 15-46 15 46h-9l14 42h-39l14-42Z"/><path d="m492 467 11-35 12 35h-7l10 32h-31l10-32Z"/></g>
-          <g fill="#bc795e"><path d="M180 411h33v25h-33z"/><path d="m174 412 22-19 23 19Z"/></g>
-          <path d="M0 496c108-24 195 24 292 8s193-27 398-1v47H0Z" fill="#344e44" opacity=".65"/>
-        </svg>
+        <img class="hero-landscape" src="/images/himalaya.jpg" alt="A small stupa and prayer flags beneath snow-covered Himalayan peaks" fetchpriority="high"/>
         <div class="floating-note"><span class="floating-icon">${icon("star")}</span><span><b>Less scrolling,</b><br/>more being here.</span></div>
         <div class="art-stamp">NEPAL<br/><span>01 / 77</span></div>
       </div>
@@ -174,7 +163,7 @@ function cardTemplate(route, index) {
     : `<span class="route-tag">${route.level} pace</span>`;
   return `<article class="route-card" style="--card-delay:${index * 70}ms">
     <button class="route-card-main" data-route="${route.id}" aria-label="Explore ${route.name}">
-      <div class="route-image">${artwork(route)}<span class="image-index">0${index + 1}</span><span class="route-type">${route.kind}</span></div>
+      <div class="route-image">${routeArtwork(route)}<span class="image-index">0${index + 1}</span><span class="route-type">${route.kind}</span></div>
       <div class="route-card-content"><div class="route-meta"><span>${icon("pin")}${route.region}</span><span>${route.days} days</span></div>
         <h3>${route.name}</h3><div class="route-bottom"><span class="rating">${icon("star")} ${route.rating.toFixed(1)} <small>(${route.reviews} verified)</small></span><span class="route-price"><small>from</small> ${npr(route.price)}</span></div>
         <div class="route-tags">${tag}<span class="route-tag risk-tag">${route.risk < 20 ? "Low" : route.risk < 35 ? "Steady" : "Plan ahead"} risk</span></div>
@@ -217,7 +206,7 @@ function openRoute(routeId) {
   const guideMarkup = route.protectedArea
     ? `<div class="guide-notice">${icon("shield")}<span><b>This route needs a licensed guide.</b><br/>We'll include a verified local guide in your plan for the protected-area section.</span></div>`
     : `<div class="guide-notice guide-optional">${icon("shield")}<span><b>Your pace, your call.</b><br/>Go independently, or add a verified local guide to your plan.</span></div>`;
-  routeDialog.innerHTML = `<div class="dialog-art">${artwork(route)}<button class="icon-button dialog-close" aria-label="Close details">${icon("close")}</button><span class="route-type">${route.kind}</span></div>
+  routeDialog.innerHTML = `<div class="dialog-art">${routeArtwork(route)}<button class="icon-button dialog-close" aria-label="Close details">${icon("close")}</button><span class="route-type">${route.kind}</span></div>
     <div class="dialog-content"><div class="dialog-kicker">${icon("pin")} ${route.region} <span>·</span> ${route.days} days</div>
       <h2>${route.name}</h2><p class="dialog-description">${route.description}</p>
       <div class="dialog-rating">${icon("star")} ${route.rating.toFixed(1)} <b>${route.reviews} verified traveller reviews</b><span> · </span>${route.level} pace</div>
@@ -258,7 +247,7 @@ function updateTrip() {
   const isGuideRequired = route.protectedArea;
   const selectedExtras = extras.filter((extra) => state.extras.has(extra.id));
   const total = route.price + selectedExtras.reduce((sum, extra) => sum + extra.price, 0);
-  document.querySelector("#drawer-body").innerHTML = `<div class="plan-route-card">${artwork(route)}<div><span>${route.region}</span><h3>${route.name}</h3><p>${route.days} days · ${route.level} pace</p></div><button class="remove-route" id="remove-route" aria-label="Remove route">${icon("close")}</button></div>
+  document.querySelector("#drawer-body").innerHTML = `<div class="plan-route-card">${routeArtwork(route)}<div><span>${route.region}</span><h3>${route.name}</h3><p>${route.days} days · ${route.level} pace</p></div><button class="remove-route" id="remove-route" aria-label="Remove route">${icon("close")}</button></div>
     ${isGuideRequired ? `<div class="required-guide">${icon("shield")} <span><b>Guide required for this route</b><small>Protected-area rules apply. We've added a verified guide to your plan.</small></span></div>` : `<div class="free-route-note">${icon("check")} Go guide-free, or add a local guide below.</div>`}
     <div class="plan-section-title"><span>MAKE IT YOURS</span><small>Pick what you'll need</small></div>
     <div class="extra-list">${extras.map((extra) => {
